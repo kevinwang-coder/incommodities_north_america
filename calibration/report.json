@@ -1,0 +1,249 @@
+{
+  "generated_at": "2026-05-10T16:25:10.611057Z",
+  "samples": 18,
+  "accuracy": {
+    "signal_ok": 1.0,
+    "event_type_ok": 1.0,
+    "location_ok": 1.0,
+    "volume_ok": 1.0
+  },
+  "per_sample": [
+    {
+      "sample_id": "tetco-gec-177258-ofo",
+      "scores": {
+        "signal_ok": true,
+        "event_type_ok": true,
+        "location_ok": true,
+        "volume_ok": true
+      },
+      "review_status": "cleared",
+      "review_expectation_ok": true,
+      "guardrail_codes": [],
+      "adversarial": null
+    },
+    {
+      "sample_id": "tetco-gec-177134-fm-ohio",
+      "scores": {
+        "signal_ok": true,
+        "event_type_ok": true,
+        "location_ok": true,
+        "volume_ok": true
+      },
+      "review_status": "needs_review",
+      "review_expectation_ok": true,
+      "guardrail_codes": [
+        "BORDERLINE_RELEVANCE",
+        "GEO_OTHER_US_HIGH_IMPACT"
+      ],
+      "adversarial": "irrelevant_geography"
+    },
+    {
+      "sample_id": "tetco-gec-177015-lifted",
+      "scores": {
+        "signal_ok": true,
+        "event_type_ok": true,
+        "location_ok": true,
+        "volume_ok": true
+      },
+      "review_status": "cleared",
+      "review_expectation_ok": true,
+      "guardrail_codes": [],
+      "adversarial": "resolved_lifted"
+    },
+    {
+      "sample_id": "tetco-gec-176999-action-alert",
+      "scores": {
+        "signal_ok": true,
+        "event_type_ok": true,
+        "location_ok": true,
+        "volume_ok": true
+      },
+      "review_status": "cleared",
+      "review_expectation_ok": true,
+      "guardrail_codes": [],
+      "adversarial": null
+    },
+    {
+      "sample_id": "tetco-gec-176837-ofo-update",
+      "scores": {
+        "signal_ok": true,
+        "event_type_ok": true,
+        "location_ok": true,
+        "volume_ok": true
+      },
+      "review_status": "cleared",
+      "review_expectation_ok": true,
+      "guardrail_codes": [],
+      "adversarial": null
+    },
+    {
+      "sample_id": "tetco-rte-177586-tariff-conf",
+      "scores": {
+        "signal_ok": true,
+        "event_type_ok": true,
+        "location_ok": true,
+        "volume_ok": true
+      },
+      "review_status": "cleared",
+      "review_expectation_ok": true,
+      "guardrail_codes": [],
+      "adversarial": "trivial_tariff_conference"
+    },
+    {
+      "sample_id": "tetco-cpr-177228-award",
+      "scores": {
+        "signal_ok": true,
+        "event_type_ok": true,
+        "location_ok": true,
+        "volume_ok": true
+      },
+      "review_status": "cleared",
+      "review_expectation_ok": true,
+      "guardrail_codes": [],
+      "adversarial": "open_season_administrative"
+    },
+    {
+      "sample_id": "tetco-rte-177269-negotiated-rates",
+      "scores": {
+        "signal_ok": true,
+        "event_type_ok": true,
+        "location_ok": true,
+        "volume_ok": true
+      },
+      "review_status": "cleared",
+      "review_expectation_ok": true,
+      "guardrail_codes": [],
+      "adversarial": null
+    },
+    {
+      "sample_id": "tetco-gec-176724-action-alert",
+      "scores": {
+        "signal_ok": true,
+        "event_type_ok": true,
+        "location_ok": true,
+        "volume_ok": true
+      },
+      "review_status": "cleared",
+      "review_expectation_ok": true,
+      "guardrail_codes": [],
+      "adversarial": null
+    },
+    {
+      "sample_id": "sabine-418-capacity-restriction",
+      "scores": {
+        "signal_ok": true,
+        "event_type_ok": true,
+        "location_ok": true,
+        "volume_ok": true
+      },
+      "review_status": "cleared",
+      "review_expectation_ok": true,
+      "guardrail_codes": [],
+      "adversarial": null
+    },
+    {
+      "sample_id": "sabine-405-force-majeure",
+      "scores": {
+        "signal_ok": true,
+        "event_type_ok": true,
+        "location_ok": true,
+        "volume_ok": true
+      },
+      "review_status": "cleared",
+      "review_expectation_ok": true,
+      "guardrail_codes": [],
+      "adversarial": null
+    },
+    {
+      "sample_id": "sabine-414-ofo",
+      "scores": {
+        "signal_ok": true,
+        "event_type_ok": true,
+        "location_ok": true,
+        "volume_ok": true
+      },
+      "review_status": "cleared",
+      "review_expectation_ok": true,
+      "guardrail_codes": [],
+      "adversarial": null
+    },
+    {
+      "sample_id": "sabine-417-weather-advisory",
+      "scores": {
+        "signal_ok": true,
+        "event_type_ok": true,
+        "location_ok": true,
+        "volume_ok": true
+      },
+      "review_status": "cleared",
+      "review_expectation_ok": true,
+      "guardrail_codes": [],
+      "adversarial": "ambiguous_weather"
+    },
+    {
+      "sample_id": "sabine-416-ofo-lifted",
+      "scores": {
+        "signal_ok": true,
+        "event_type_ok": true,
+        "location_ok": true,
+        "volume_ok": true
+      },
+      "review_status": "cleared",
+      "review_expectation_ok": true,
+      "guardrail_codes": [],
+      "adversarial": "resolved_lifted"
+    },
+    {
+      "sample_id": "sabine-432-off-rate-gulf-south-hh",
+      "scores": {
+        "signal_ok": true,
+        "event_type_ok": true,
+        "location_ok": true,
+        "volume_ok": true
+      },
+      "review_status": "cleared",
+      "review_expectation_ok": true,
+      "guardrail_codes": [],
+      "adversarial": "trivial_rate_notice"
+    },
+    {
+      "sample_id": "sabine-389-ebb-connectivity",
+      "scores": {
+        "signal_ok": true,
+        "event_type_ok": true,
+        "location_ok": true,
+        "volume_ok": true
+      },
+      "review_status": "cleared",
+      "review_expectation_ok": true,
+      "guardrail_codes": [],
+      "adversarial": "trivial_administrative"
+    },
+    {
+      "sample_id": "sabine-nc-433-cashout",
+      "scores": {
+        "signal_ok": true,
+        "event_type_ok": true,
+        "location_ok": true,
+        "volume_ok": true
+      },
+      "review_status": "cleared",
+      "review_expectation_ok": true,
+      "guardrail_codes": [],
+      "adversarial": "non_critical_operational_noise"
+    },
+    {
+      "sample_id": "sabine-nc-431-cashout",
+      "scores": {
+        "signal_ok": true,
+        "event_type_ok": true,
+        "location_ok": true,
+        "volume_ok": true
+      },
+      "review_status": "cleared",
+      "review_expectation_ok": true,
+      "guardrail_codes": [],
+      "adversarial": "non_critical_operational_noise"
+    }
+  ]
+}

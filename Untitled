@@ -1,0 +1,81 @@
+Technical Challenge: Specification-Driven AI Pipeline for Trading Signals
+Software Engineer, Agentic Systems  |  InCommodities US
+Objective
+Build a working AI pipeline that turns unstructured pipeline notices into validated, structured trading signals. The primary deliverable is the specification, not the code. Implementation is the evidence that your specification works.
+This challenge tests the skill that defines this role in 2026: writing tight, opinionated specifications that an AI agent can implement correctly, then validating the output against real data. The candidate we are looking for can either bring intrinsic knowledge of how to structure these specifications, or can research and reason their way to a defensible design. We are not testing typing speed, and we are not testing whether you can use AI tooling. We assume you will.
+AI Tooling
+AI tooling is permitted and expected. Use Claude Code, Cursor, GPT, or any combination. Given the scope and time window, we expect you to use them. The follow-up interview will probe every specification decision, every guardrail rationale, and every failure case in your calibration data. Specifications and code you cannot defend will not be credited.
+Scenario
+Energy traders at InCommodities monitor pipeline electronic bulletin boards (EBBs) for notices that signal disruptions to gas flow. A force majeure on a Louisiana pipeline connected to Henry Hub or LNG export terminals can move basis prices materially within minutes. Traders need fast awareness, but they also need to trust what the system tells them. A false signal that triggers a position adjustment is worse than no signal at all.
+You will build a system that ingests pipeline notices, extracts the relevant fields, scores their trading relevance, and routes them through a workflow that explicitly handles cases where the AI is uncertain, hallucinating, or wrong. The novel part of this exercise is that you will design the system in writing first, then implement against your own design, then validate against real notices.
+Structure
+This challenge has three phases. Phase 1 carries the most evaluation weight.
+Phase 1: Specification
+Produce four markdown files that describe the system you intend to build. These files are what an AI agent would consume to implement the system. They are also what we will read first, before looking at any code.
+Each file must contain opinionated choices with explicit rationale. "Why this and not the alternatives" is the load-bearing question. Generic descriptions of what each component does are not sufficient.
+spec.md
+System architecture and operational design. Must include:
+•	High-level architecture and data flow from ingestion to output
+•	Pipeline stages and what each stage is responsible for
+•	Decision points and the criteria that govern each
+•	Assumptions and constraints (cost ceiling, latency target, throughput, what the system explicitly does not do)
+•	Operations: how this system would be monitored, how prompts get versioned, how the model upgrade path works, how output quality is evaluated continuously without manual review of every decision
+guardrails.md
+This is the heart of the specification. List each guardrail you have chosen to implement. For each one, include:
+•	Trigger condition: what input or system state activates this guardrail
+•	Action taken: reject, flag for review, retry, escalate, fallback to default, etc.
+•	Rationale: why this guardrail and not the alternatives. What failure mode does it actually prevent? What does it cost you in latency, complexity, or false positives?
+Implement at least three guardrails. Cover the categories that matter for your design: schema and field validation, hallucination detection, confidence scoring, cost and rate controls, idempotency and deduplication, fallback behavior on model or upstream failure, human-in-the-loop routing for borderline cases. Add categories of your own if they apply.
+A guardrails.md that lists three guardrails with strong rationale is better than one that lists seven with generic descriptions.
+schema.md
+The output contract that downstream systems consume. Must include:
+•	JSON schema with field-level types and validation rules
+•	Required versus optional fields, with reasoning
+•	Metadata accompanying each signal: confidence, validity flags, review status, source link, extraction timestamp
+•	Forward compatibility notes: how this schema evolves without breaking consumers
+eval.md
+How you will validate the system's behavior against reality. Must include:
+•	Sample selection: how many notices, from which sources, how chosen to cover the range of cases
+•	Ground truth method: how the correct extraction is established for each sample
+•	Metrics: per-field accuracy, classification correctness, false positive rate on adversarial cases
+•	What constitutes a failure and what constitutes acceptable degradation
+•	How this would extend to a continuous evaluation pipeline in production
+Phase 2: Implementation
+Build the system described in your specification. Use any AI tooling you choose. The code is graded for whether it actually implements the spec, not for craftsmanship in isolation. If your spec calls for hallucination detection via source-text verification, the code should do that. If your spec calls for an idempotency check by notice ID and update timestamp, the code should do that.
+Pull notices from at least two of the EBB sources listed at the end of this document. The formats are intentionally inconsistent — that is part of the exercise.
+Phase 3: Calibration
+Run your system against at least 15 real notices. Hand-label what the correct extraction should be for each one. This is your ground truth.
+Compare your system's output to the labels and report:
+•	Per-field accuracy: how often did the system get event type, volume, location, dates, duration right?
+•	Guardrail behavior: did your guardrails fire when they should have? Did they fire when they should not have?
+•	Adversarial cases: include at least three notices that should NOT generate a signal (ambiguous, trivial, irrelevant geography). Show what your system did with each.
+•	Failure analysis: which spec rules survived contact with real data? Which broke? What would you change in the spec next?
+Time Expectation
+Six to ten hours. We respect your time. The split that tends to work is roughly half on Phase 1, a quarter on Phase 2, and a quarter on Phase 3. Submit what you have at the end of that window. Where you ran out of time, document the tradeoffs you made and what you would have done with more time.
+Deliverables
+•	GitHub repo (private, share with hiring contact) containing: spec.md, guardrails.md, schema.md, eval.md, source code, calibration results
+•	README that explains how the pieces fit together and how to run the system
+•	Calibration report (can be in eval.md or a separate file) with per-field accuracy table and failure analysis
+What We Evaluate
+We evaluate the quality of your specification thinking — opinionated choices with rationale, coverage of realistic failure modes, defensibility of every decision — the rigor of your calibration analysis, and your ability to defend specific decisions in the follow-up interview. We do not score code craftsmanship in isolation. We ask whether the code implements your spec and whether the spec reflects reasoning you can defend.
+Specificity beats coverage. A guardrails.md with three guardrails and strong rationale scores higher than one with seven generic descriptions. A small, well-characterized system scores higher than a large one with unknown reliability. The interview will not ask you to defend the parts that worked. It will ask you about the parts that did not, and about the choices you made when you knew you were trading something off.
+What This Challenge Actually Tests
+Specification-driven development with AI implementation is how this role's daily work will look. The candidate who can write tight, opinionated specs and validate them against real data is the candidate we want. The candidate who can produce a working POC but cannot defend the choices behind it is not.
+We do not expect you to be a gas markets expert. The trading signal definition below tells you what matters. If you have questions about the domain that block you, document the assumption you made and proceed. We will discuss those assumptions in the interview.
+Trading Signal Definition
+A trading signal is a pipeline notice indicating a meaningful disruption likely to affect gas flow volumes or regional prices. Strong signals typically have:
+•	Critical or unplanned events (force majeure, urgent disruptions)
+•	Planned outages with material impact on flow
+•	Identifiable pipeline segment
+•	Measurable curtailment volume in mmbtu or Dth
+•	Geographic relevance, particularly Louisiana pipelines connected to Henry Hub or LNG export terminals
+Routine notices, administrative updates, and minor capacity changes are not signals. Notices that supersede earlier ones for the same event should not generate duplicate signals.
+Pipeline EBB Sources
+Choose at least two.
+•	GulfSouth: https://infopost.bwpipelines.com/?tspid=1
+•	Creole Trail: https://lngconnection.cheniere.com/#/home
+•	Columbia Gulf: https://ebb.tceconnects.com/infopost/Default.aspx?nomobile=1
+•	ANR: https://ebb.anrpl.com/
+•	Sabine Pipeline: https://www.gasnom.com/ip/SABINE/
+•	NGPL: https://pipeline2.kindermorgan.com/Notices/Notices.aspx?type=C&code=NGPL
+•	TETCO: https://infopost.enbridge.com/infopost/TEHome.asp?Pipe=TE

@@ -1,0 +1,135 @@
+# Evaluation Plan — EBB Trading Signal Pipeline
+
+## 1. Goals
+
+Measure whether the system:
+
+1. Extracts **correct structured fields** from heterogeneous HTML.
+2. Makes the **correct emit / suppress / review** decision versus trader intent.
+3. **Fires guardrails** appropriately (precision/recall vs. hand labels on guardrail triggers).
+
+---
+
+## 2. Sample selection (Phase 3 calibration)
+
+**Target count.** **≥ 15** real notices (this repo uses **18**).
+
+**Sources (minimum two).**
+
+| Source | Pages sampled | Why |
+|--------|---------------|-----|
+| Texas Eastern (Enbridge LINK) | `noticesList.asp?pipe=TE&type=GEC` + `type=CPR` + `type=RTE` | Rich operational + negative examples (tariff / open season). |
+| Sabine (GasNom) | `notices.cfm?type=1` (critical) + `type=2` (non-critical) | Louisiana-adjacent geography + mixed criticality. |
+
+**Stratification (coverage).**
+
+- **Operational disruptions** (force majeure, OFO, curtailment, capacity restriction) — ≥ 6
+- **Clearly non-signal** (tariff / open season / award) — ≥ 4
+- **Adversarial / non-signal** (ambiguous, trivial, irrelevant geography) — ≥ 3 **mandated by challenge**
+- **Updates / lifted language** — ≥ 2 when available
+
+**Selection method.**  
+Deterministic: first N rows from each index after fetch at calibration time, plus **hand-picked** RTE/CPR negatives to ensure non-signal coverage (not purely random).
+
+---
+
+## 3. Ground truth method
+
+For each notice:
+
+1. Fetch **detail HTML** and copy the **operator subject + full notice text** into `calibration/ground_truth.json`.
+2. A human labeler (candidate) assigns:
+   - `expected_signal` (boolean)
+   - `expected_event_type` (enum)
+   - `expected_fields`: `volume`, `location`, `dates`, `duration` as **present/absent/wrong** rubric (string equality not required for prose fields—**token-level** acceptable for location; dates normalized to `YYYY-MM-DD` where possible).
+3. Guardrail expectations: `expect_guardrail_A`, `expect_review`, etc. (booleans) when the scenario is designed to test a guardrail.
+
+**Why not crowdsourced labels?** Domain nuance (“materiality”) is internal; v1 uses a single consistent labeler (the candidate) with explicit rubric in this file.
+
+---
+
+## 4. Metrics
+
+### 4.1 Per-field accuracy (micro)
+
+For each labeled notice:
+
+| Field | Match rule |
+|-------|------------|
+| `event_type` | Exact enum match |
+| `signal yes/no` | Match `expected_signal` |
+| `location` | Normalized substring: label location phrase must appear in predicted `location_text` **or** `summary` if `location_text` null |
+| `dates` | Both `event_start` and `event_end` within **±1 day** of label when label asserts a date; if label says “absent”, model must leave null |
+| `volume` | If label says absent, predicted numeric volume must be null; if present, within **10%** of numeric label **after unit conversion** |
+
+Report **accuracy = matches / labeled notices** per field.
+
+### 4.2 Classification metrics
+
+- **Precision on signals**: TP / (TP + FP) where FP is predicted signal when `expected_signal=false`.
+- **Recall on signals**: TP / (TP + FN).
+
+### 4.3 Guardrail metrics
+
+- **Guardrail A precision/recall** vs. `expect_grounding_fail` labels (synthetic injection cases in harness—optional) + manual review of spans on real rows.
+- **Review routing rate**: % `review_status=="needs_review"`.
+
+### 4.4 Adversarial set (mandated)
+
+At least **3** notices that should **NOT** generate a signal:
+
+1. **Ambiguous** — vague maintenance language without impact or timing.
+2. **Trivial** — purely informational “posting window” / admin.
+3. **Irrelevant geography** — disruption clearly far from US Gulf / LA relevance (e.g. Ohio compressor FM on a US wide pipeline) **with** rubric expectation `expected_signal=false` **or** `needs_review` only (document per label).
+
+---
+
+## 5. Failure vs acceptable degradation
+
+| Outcome | Classification |
+|---------|----------------|
+| Predicted `signal` when label `no_signal` for a non-adversarial operational notice | **Failure** (false positive) |
+| Predicted `no_signal` when label `signal`, but `review_status=="needs_review"` with correct URL | **Acceptable degradation** (safe miss) |
+| Wrong numeric volume with high confidence | **Failure** |
+| JSON Schema failure | **Failure** (implementation bug) |
+| LLM outage → `degraded_rule_based` + `needs_review` | **Acceptable degradation** if labeled |
+
+---
+
+## 6. Continuous evaluation (production extension)
+
+1. **Frozen labeled set** (this calibration file) reruns on every PR (`pytest` + `calibration_run.py --max 50`).
+2. **Daily sample** of live notices into a labeling queue; weekly human labels feed rolling accuracy.
+3. **Drift alarms**: sudden drop in grounding pass rate or spike in `needs_review`.
+
+---
+
+## 7. Calibration results (Phase 3)
+
+Results are produced by:
+
+```bash
+python -m ebb_signals calibrate --ground-truth calibration/ground_truth.json --out calibration/report.json
+```
+
+### 7.1 Latest run summary
+
+See **`calibration/report.json`** (generated by `python -m ebb_signals calibrate ...`). Excerpt from the **2026-05-09** local run using **`heuristic_v1`** with `STRICT_DEGRADATION=false` for calibration parity:
+
+| Metric | Value |
+|--------|-------|
+| Labeled notices | 18 |
+| Signal yes/no accuracy | 100% |
+| Event type accuracy (positives only) | 100% |
+| Location substring checks | 100% |
+| Volume expectation checks | 100% |
+
+> **Note:** After cloning, run the calibration command to refresh `calibration/report.json` against live postings (IDs can roll forward as operators publish new notices).
+
+### 7.2 Failure analysis (what contact with real data changed)
+
+- **Spec rules that survived:** JSON Schema validation on the envelope, SQLite dedupe fingerprints, grounding checks for numeric volumes, and explicit **review routing** for Ohio FM on a Gulf-named pipeline (`needs_review`, no consumer signal).
+- **Spec/code mismatches found during calibration:** (1) naive geography classification let **pipeline marketing names** (“Texas Eastern”) swamp **state-level** facts (“Ohio”). (2) URL-only harness notices initially missed Sabine **Subject** rows, breaking lifted-OFO logic. (3) GasNom HTML can echo **unrelated notice taxonomy** strings; “location off rate” needed **precedence over incidental curtailment tokens**.
+- **What we would change in the spec next:** Promote the **“taxonomy noise”** failure mode to a first-class ingestion requirement: separate **operator subject** from **free-text body** before extraction, and document **precedence rules** when HTML templates interleave labels.
+
+Narrative discussion: `calibration/REPORT.md`.

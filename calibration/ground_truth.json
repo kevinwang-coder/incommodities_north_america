@@ -1,0 +1,184 @@
+{
+  "samples": [
+    {
+      "sample_id": "tetco-gec-177258-ofo",
+      "source_url": "https://infopost.enbridge.com/infopost/NoticeListDetail.asp?strKey1=177258&type=GEC&Embed=2&pipe=TE",
+      "expected_signal": true,
+      "expected_event_type": "operational_flow_order",
+      "location_substring": null,
+      "volume_expectation": "any",
+      "adversarial": null,
+      "expect_review": false
+    },
+    {
+      "sample_id": "tetco-gec-177134-fm-ohio",
+      "source_url": "https://infopost.enbridge.com/infopost/NoticeListDetail.asp?strKey1=177134&type=GEC&Embed=2&pipe=TE",
+      "expected_signal": false,
+      "expected_event_type": null,
+      "location_substring": null,
+      "volume_expectation": "any",
+      "adversarial": "irrelevant_geography",
+      "expect_review": true
+    },
+    {
+      "sample_id": "tetco-gec-177015-lifted",
+      "source_url": "https://infopost.enbridge.com/infopost/NoticeListDetail.asp?strKey1=177015&type=GEC&Embed=2&pipe=TE",
+      "expected_signal": false,
+      "expected_event_type": null,
+      "location_substring": null,
+      "volume_expectation": "any",
+      "adversarial": "resolved_lifted",
+      "expect_review": false
+    },
+    {
+      "sample_id": "tetco-gec-176999-action-alert",
+      "source_url": "https://infopost.enbridge.com/infopost/NoticeListDetail.asp?strKey1=176999&type=GEC&Embed=2&pipe=TE",
+      "expected_signal": true,
+      "expected_event_type": "operational_flow_order",
+      "location_substring": null,
+      "volume_expectation": "any",
+      "adversarial": null,
+      "expect_review": false
+    },
+    {
+      "sample_id": "tetco-gec-176837-ofo-update",
+      "source_url": "https://infopost.enbridge.com/infopost/NoticeListDetail.asp?strKey1=176837&type=GEC&Embed=2&pipe=TE",
+      "expected_signal": true,
+      "expected_event_type": "operational_flow_order",
+      "location_substring": null,
+      "volume_expectation": "any",
+      "adversarial": null,
+      "expect_review": false
+    },
+    {
+      "sample_id": "tetco-rte-177586-tariff-conf",
+      "source_url": "https://infopost.enbridge.com/infopost/NoticeListDetail.asp?strKey1=177586&type=RTE&Embed=2&pipe=TE",
+      "expected_signal": false,
+      "expected_event_type": null,
+      "location_substring": null,
+      "volume_expectation": "any",
+      "adversarial": "trivial_tariff_conference",
+      "expect_review": false
+    },
+    {
+      "sample_id": "tetco-cpr-177228-award",
+      "source_url": "https://infopost.enbridge.com/infopost/NoticeListDetail.asp?strKey1=177228&type=CPR&Embed=2&pipe=TE",
+      "expected_signal": false,
+      "expected_event_type": null,
+      "location_substring": null,
+      "volume_expectation": "any",
+      "adversarial": "open_season_administrative",
+      "expect_review": false
+    },
+    {
+      "sample_id": "tetco-rte-177269-negotiated-rates",
+      "source_url": "https://infopost.enbridge.com/infopost/NoticeListDetail.asp?strKey1=177269&type=RTE&Embed=2&pipe=TE",
+      "expected_signal": false,
+      "expected_event_type": null,
+      "location_substring": null,
+      "volume_expectation": "any",
+      "adversarial": null,
+      "expect_review": false
+    },
+    {
+      "sample_id": "tetco-gec-176724-action-alert",
+      "source_url": "https://infopost.enbridge.com/infopost/NoticeListDetail.asp?strKey1=176724&type=GEC&Embed=2&pipe=TE",
+      "expected_signal": true,
+      "expected_event_type": "operational_flow_order",
+      "location_substring": null,
+      "volume_expectation": "any",
+      "adversarial": null,
+      "expect_review": false
+    },
+    {
+      "sample_id": "sabine-418-capacity-restriction",
+      "source_url": "https://www.gasnom.com/ip/SABINE/notice_details_new.cfm?id=418&type=1",
+      "expected_signal": true,
+      "expected_event_type": "capacity_restriction",
+      "location_substring": "sabine",
+      "volume_expectation": "any",
+      "adversarial": null,
+      "expect_review": false
+    },
+    {
+      "sample_id": "sabine-405-force-majeure",
+      "source_url": "https://www.gasnom.com/ip/SABINE/notice_details_new.cfm?id=405&type=1",
+      "expected_signal": true,
+      "expected_event_type": "force_majeure",
+      "location_substring": "sabine",
+      "volume_expectation": "any",
+      "adversarial": null,
+      "expect_review": false
+    },
+    {
+      "sample_id": "sabine-414-ofo",
+      "source_url": "https://www.gasnom.com/ip/SABINE/notice_details_new.cfm?id=414&type=1",
+      "expected_signal": true,
+      "expected_event_type": "operational_flow_order",
+      "location_substring": "sabine",
+      "volume_expectation": "any",
+      "adversarial": null,
+      "expect_review": false
+    },
+    {
+      "sample_id": "sabine-417-weather-advisory",
+      "source_url": "https://www.gasnom.com/ip/SABINE/notice_details_new.cfm?id=417&type=1",
+      "expected_signal": false,
+      "expected_event_type": null,
+      "location_substring": null,
+      "volume_expectation": "any",
+      "adversarial": "ambiguous_weather",
+      "expect_review": false
+    },
+    {
+      "sample_id": "sabine-416-ofo-lifted",
+      "source_url": "https://www.gasnom.com/ip/SABINE/notice_details_new.cfm?id=416&type=1",
+      "expected_signal": false,
+      "expected_event_type": null,
+      "location_substring": null,
+      "volume_expectation": "any",
+      "adversarial": "resolved_lifted",
+      "expect_review": false
+    },
+    {
+      "sample_id": "sabine-432-off-rate-gulf-south-hh",
+      "source_url": "https://www.gasnom.com/ip/SABINE/notice_details_new.cfm?id=432&type=1",
+      "expected_signal": false,
+      "expected_event_type": null,
+      "location_substring": null,
+      "volume_expectation": "any",
+      "adversarial": "trivial_rate_notice",
+      "expect_review": false
+    },
+    {
+      "sample_id": "sabine-389-ebb-connectivity",
+      "source_url": "https://www.gasnom.com/ip/SABINE/notice_details_new.cfm?id=389&type=1",
+      "expected_signal": false,
+      "expected_event_type": null,
+      "location_substring": null,
+      "volume_expectation": "any",
+      "adversarial": "trivial_administrative",
+      "expect_review": false
+    },
+    {
+      "sample_id": "sabine-nc-433-cashout",
+      "source_url": "https://www.gasnom.com/ip/SABINE/notice_details_new.cfm?id=433&type=2",
+      "expected_signal": false,
+      "expected_event_type": null,
+      "location_substring": null,
+      "volume_expectation": "any",
+      "adversarial": "non_critical_operational_noise",
+      "expect_review": false
+    },
+    {
+      "sample_id": "sabine-nc-431-cashout",
+      "source_url": "https://www.gasnom.com/ip/SABINE/notice_details_new.cfm?id=431&type=2",
+      "expected_signal": false,
+      "expected_event_type": null,
+      "location_substring": null,
+      "volume_expectation": "any",
+      "adversarial": "non_critical_operational_noise",
+      "expect_review": false
+    }
+  ]
+}
